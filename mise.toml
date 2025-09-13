@@ -1,0 +1,66 @@
+[tools]
+go = "1.25.0"
+zig = "0.15.1"
+zls = "0.15.0"
+bat = "latest"
+jc = "latest"
+jq = "latest"
+
+[tasks.cgo0]
+run = """
+go env -w CGO_ENABLED=0
+"""
+
+[tasks.cgo]
+run = """
+go env | grep CGO_ENABLED
+"""
+
+[tasks.maingo]
+run = """
+bat main.go
+"""
+
+[tasks.gorun]
+run = """
+go run main.go
+"""
+
+[tasks.goruncgo]
+run = """
+go run main.go
+"""
+env = {CGO_ENABLED = 1}
+
+[tasks."mac:build"]
+run = """
+go build -o cgo-mac .
+"""
+
+[tasks."mac:build:cgo"]
+run = """
+go build -o cgo-mac .
+"""
+env = {CGO_ENABLED = 1}
+
+[tasks."mac:build:linux"]
+run = """
+GOOS=linux go build -o cgo-linux .
+"""
+env = {CGO_ENABLED = 1}
+
+[tasks."mac:build:linux:cgo"]
+run = """
+GOOS=linux CC="zig cc -target aarch64-linux" go build -o cgo-linux .
+"""
+env = {CGO_ENABLED = 1}
+
+[tasks."mac:check-link"]
+run = """
+otool -L cgo-mac
+"""
+
+[tasks."linux:check-link"]
+run = """
+ldd -L cgo-linux
+"""
